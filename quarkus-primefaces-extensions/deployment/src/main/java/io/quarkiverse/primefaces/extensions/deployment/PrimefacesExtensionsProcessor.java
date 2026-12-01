@@ -42,7 +42,6 @@ class PrimefacesExtensionsProcessor {
         index.produce(new IndexDependencyBuildItem("org.primefaces.extensions", "primefaces-extensions"));
         index.produce(new IndexDependencyBuildItem("org.primefaces.extensions", "resources-monacoeditor"));
         index.produce(new IndexDependencyBuildItem("com.google.code.gson", "gson"));
-        index.produce(new IndexDependencyBuildItem("com.googlecode.libphonenumber", "libphonenumber"));
         index.produce(new IndexDependencyBuildItem("com.googlecode.owasp-java-html-sanitizer",
                 "owasp-java-html-sanitizer"));
         index.produce(new IndexDependencyBuildItem("dev.morphia.morphia", "morphia-core"));
@@ -77,9 +76,8 @@ class PrimefacesExtensionsProcessor {
                 "META-INF/LICENSE.txt",
                 "META-INF/NOTICE.txt"));
 
-        // lib phone number and localized
+        // localized
         final NativeImageResourcePatternsBuildItem.Builder builder = NativeImageResourcePatternsBuildItem.builder();
-        builder.includeGlob("**/phonenumbers/data/**");
         builder.includeGlob("pfe-localized/**");
         nativeImageResourcePatterns.produce(builder.build());
 

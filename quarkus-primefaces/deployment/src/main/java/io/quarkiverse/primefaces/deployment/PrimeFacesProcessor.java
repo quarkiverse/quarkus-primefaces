@@ -19,6 +19,7 @@ import io.quarkus.deployment.builditem.IndexDependencyBuildItem;
 import io.quarkus.deployment.builditem.NativeImageFeatureBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.NativeImageResourceBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.NativeImageResourceBundleBuildItem;
+import io.quarkus.deployment.builditem.nativeimage.NativeImageResourcePatternsBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.ReflectiveClassBuildItem;
 import io.quarkus.deployment.pkg.builditem.UberJarMergedResourceBuildItem;
 import io.quarkus.primefaces.runtime.PrimeFacesFeature;
@@ -44,7 +45,7 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
         index.produce(new IndexDependencyBuildItem("org.primefaces", "primefaces"));
         index.produce(new IndexDependencyBuildItem("software.xdev", "chartjs-java-model"));
         index.produce(new IndexDependencyBuildItem("com.apptasticsoftware", "rssreader"));
-
+        index.produce(new IndexDependencyBuildItem("com.googlecode.libphonenumber", "libphonenumber"));
     }
 
     @BuildStep
@@ -82,6 +83,12 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
         for (String serviceFile : serviceFiles) {
             producer.produce(new UberJarMergedResourceBuildItem("META-INF/" + serviceFile));
         }
+    }
+
+    @BuildStep
+    NativeImageResourcePatternsBuildItem libPhoneNumberResources() {
+        // InputPhone validation metadata
+        return NativeImageResourcePatternsBuildItem.builder().includeGlob("**/phonenumbers/data/**").build();
     }
 
     @BuildStep

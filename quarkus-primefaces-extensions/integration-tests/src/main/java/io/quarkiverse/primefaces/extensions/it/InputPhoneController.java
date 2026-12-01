@@ -28,7 +28,6 @@ import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
 import org.primefaces.event.SelectEvent;
-import org.primefaces.extensions.model.inputphone.Country;
 
 import lombok.Data;
 import lombok.extern.jbosslog.JBossLog;
@@ -54,9 +53,9 @@ public class InputPhoneController implements Serializable {
         phoneNumber = "610-867-5309";
     }
 
-    public void onCountrySelect(final SelectEvent<Country> event) {
-        final Country country = event.getObject();
-        final String selected = "Selected " + country.getName();
+    public void onCountrySelect(final SelectEvent<String> event) {
+        final String country = event.getObject();
+        final String selected = "Selected " + country;
         FacesContext.getCurrentInstance().addMessage(null,
                 new FacesMessage(FacesMessage.SEVERITY_WARN, selected, null));
         log.info(selected);

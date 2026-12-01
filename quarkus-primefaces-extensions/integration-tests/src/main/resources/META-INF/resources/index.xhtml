@@ -40,9 +40,9 @@
 				<p:growl id="growl" showDetail="true" showSummary="true" globalOnly="false">
 					<p:autoUpdate/>
 				</p:growl>
-				<pe:inputPhone id="txtPhone" initialCountry="us" value="#{inputPhoneController.phoneNumber}" formatOnDisplay="true">
+				<p:inputPhone id="txtPhone" initialCountry="us" value="#{inputPhoneController.phoneNumber}" formatOnDisplay="true">
 					<p:ajax event="countrySelect" listener="#{inputPhoneController.onCountrySelect}"/>
-				</pe:inputPhone>
+				</p:inputPhone>
 				<p:commandButton value="Submit" update="txtPhone" actionListener="#{inputPhoneController.submit}"/>
 			</h:form>
 		</h:body>

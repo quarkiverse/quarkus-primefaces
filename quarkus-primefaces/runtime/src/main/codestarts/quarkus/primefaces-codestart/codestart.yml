@@ -11,4 +11,4 @@ language:
   base:
     data:
       primefaces:
-        theme: saga-blue
+        theme: aura
