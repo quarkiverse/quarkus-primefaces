@@ -42,6 +42,12 @@
             <artifactId>quarkus-okapi</artifactId>
             <version>${quarkus-barcode.version}</version>
         </dependency>
+        <!-- InputPhone -->
+        <dependency>
+            <groupId>com.googlecode.libphonenumber</groupId>
+            <artifactId>libphonenumber</artifactId>
+            <version>9.0.44</version>
+        </dependency>
         <!-- Sanitizing -->
         <dependency>
             <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>

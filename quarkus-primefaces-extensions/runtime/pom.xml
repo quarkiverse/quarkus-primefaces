@@ -36,12 +36,6 @@
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
         </dependency>
-        <!-- InputPhone -->
-        <dependency>
-            <groupId>com.googlecode.libphonenumber</groupId>
-            <artifactId>libphonenumber</artifactId>
-            <version>9.0.44</version>
-        </dependency>
         <!-- Sanitizing Converter -->
         <dependency>
             <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>

@@ -48,7 +48,7 @@ public class PrimeFacesResourceTest {
         // datatable
         final Locator datatable = page.locator("#form\\:carTable");
         assertThat(datatable).isNotNull();
-        assertThat(datatable.locator("//tr[contains(@class,'ui-datatable-selectable')]").all()).hasSize(10);
+        assertThat(datatable.locator("//tr[contains(@class,'p-datatable-selectable')]").all()).hasSize(10);
     }
 
     @Test
