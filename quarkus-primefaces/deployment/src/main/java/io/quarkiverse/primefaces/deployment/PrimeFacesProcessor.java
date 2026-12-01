@@ -143,6 +143,7 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
         // All utilities
         final List<String> classNames = new ArrayList<>(List.of(
                 org.primefaces.component.api.IterationStatus.class.getName(),
+                org.primefaces.context.PrimeRequestContext.class.getName(),
                 org.primefaces.expression.SearchExpressionUtils.class.getName(),
                 org.primefaces.clientwindow.PrimeClientWindowUtils.class.getName(),
                 org.primefaces.renderkit.RendererUtils.class.getName(),
