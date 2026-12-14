@@ -63,7 +63,7 @@ For example:
 | ![4.15.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=4.15&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-3.27+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/3.27.0) | Quarkus 3 (EE11), PrimeFaces 15 |
 | ![4.16.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=4.16&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-3.33+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/3.33.0) | Quarkus 3 (EE11), PrimeFaces 16 |
 | ![4.17.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=4.17&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-3.40+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/3.40.0) | Quarkus 3 (EE11), PrimeFaces 17 |
-| ![5.17.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=5.17&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-4.0+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/4.0.2) | Quarkus 4 (EE11, JDK 21+), PrimeFaces 17 |
+| ![5.17.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=5.17&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-4.0+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/4.0.2) | Quarkus 4 (EE12, JDK 21+), PrimeFaces 17 |
 
 `main` targets Quarkus 4 and requires JDK 21. If you are still on Quarkus 3, stay on 4.17.x, which is maintained from the `4.17.x` branch.
 
