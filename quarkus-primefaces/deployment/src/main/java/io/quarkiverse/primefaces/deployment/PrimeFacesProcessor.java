@@ -7,11 +7,10 @@ import org.primefaces.util.Constants;
 import org.primefaces.util.PropertyDescriptorResolver;
 
 import io.quarkus.arc.deployment.KnownCompatibleBeanArchiveBuildItem;
+import io.quarkus.bootstrap.classloading.QuarkusClassLoader;
 import io.quarkus.deployment.IsProduction;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
-import io.quarkus.deployment.annotations.ExecutionTime;
-import io.quarkus.deployment.annotations.Record;
 import io.quarkus.deployment.builditem.AdditionalApplicationArchiveMarkerBuildItem;
 import io.quarkus.deployment.builditem.CombinedIndexBuildItem;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
@@ -23,7 +22,6 @@ import io.quarkus.deployment.builditem.nativeimage.NativeImageResourcePatternsBu
 import io.quarkus.deployment.builditem.nativeimage.ReflectiveClassBuildItem;
 import io.quarkus.deployment.pkg.builditem.UberJarMergedResourceBuildItem;
 import io.quarkus.primefaces.runtime.PrimeFacesFeature;
-import io.quarkus.primefaces.runtime.PrimeFacesRecorder;
 
 class PrimeFacesProcessor extends AbstractJandexProcessor {
 
@@ -88,7 +86,7 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
     @BuildStep
     NativeImageResourcePatternsBuildItem libPhoneNumberResources() {
         // InputPhone validation metadata
-        return NativeImageResourcePatternsBuildItem.builder().includeGlob("**/phonenumbers/data/**").build();
+        return NativeImageResourcePatternsBuildItem.builder().includeGlob("com/google/i18n/phonenumbers/data/**").build();
     }
 
     @BuildStep
@@ -137,8 +135,7 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
     }
 
     @BuildStep
-    @Record(ExecutionTime.STATIC_INIT)
-    void registerForReflection(PrimeFacesRecorder recorder, BuildProducer<ReflectiveClassBuildItem> reflectiveClass,
+    void registerForReflection(BuildProducer<ReflectiveClassBuildItem> reflectiveClass,
             CombinedIndexBuildItem combinedIndex) {
         // All utilities
         final List<String> classNames = new ArrayList<>(List.of(
@@ -189,9 +186,29 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
                 ReflectiveClassBuildItem.builder(org.primefaces.config.PrimeEnvironment.class.getName()).build());
     }
 
+    /**
+     * JPALazyDataModel resolves {@code EntityManager#createQuery} reflectively so it works with Jakarta Persistence
+     * 3.x ({@code createQuery(CriteriaQuery)}) and 4.0 ({@code createQuery(CriteriaSelect)}, declared on
+     * {@code EntityHandler}). Register whichever of these types are present so the lookup works in native mode.
+     *
+     * @see <a href="https://github.com/quarkiverse/quarkus-primefaces/issues/546">#546</a>
+     */
     @BuildStep
-    @Record(ExecutionTime.STATIC_INIT)
-    void registerForSerialization(PrimeFacesRecorder recorder, BuildProducer<ReflectiveClassBuildItem> reflectiveClass,
+    void registerJpaLazyDataModelReflection(BuildProducer<ReflectiveClassBuildItem> reflectiveClass) {
+        final List<String> classNames = new ArrayList<>();
+        for (String className : List.of("jakarta.persistence.EntityManager", "jakarta.persistence.EntityHandler")) {
+            if (QuarkusClassLoader.isClassPresentAtRuntime(className)) {
+                classNames.add(className);
+            }
+        }
+        if (!classNames.isEmpty()) {
+            reflectiveClass.produce(
+                    ReflectiveClassBuildItem.builder(classNames.toArray(new String[0])).methods().build());
+        }
+    }
+
+    @BuildStep
+    void registerForSerialization(BuildProducer<ReflectiveClassBuildItem> reflectiveClass,
             CombinedIndexBuildItem combinedIndex) {
         // All models
         final List<String> models = collectClassesInPackage(combinedIndex, "org.primefaces.model");
