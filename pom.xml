@@ -29,8 +29,8 @@
         <quarkus-barcode.version>4.0.0</quarkus-barcode.version>
         <quarkus-poi.version>4.0.0</quarkus-poi.version>
         <quarkus-itext.version>3.3.3</quarkus-itext.version>
-        <primefaces.version>17.0.0-M1</primefaces.version>
-        <primefaces-extensions.version>17.0.0-M1</primefaces-extensions.version>
+        <primefaces.version>17.0.0-M2</primefaces.version>
+        <primefaces-extensions.version>17.0.0-M2</primefaces-extensions.version>
         <myfaces.version>4.1.4</myfaces.version>
         <lombok.version>1.18.48</lombok.version>
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -73,7 +73,7 @@
             <dependency>
                 <groupId>io.quarkiverse.playwright</groupId>
                 <artifactId>quarkus-playwright</artifactId>
-                <version>2.5.0</version>
+                <version>4.0.1</version>
                 <scope>test</scope>
             </dependency>
             <dependency>
