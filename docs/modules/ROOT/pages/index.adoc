@@ -75,6 +75,26 @@ Start it with `quarkus dev` and browse to http://localhost:8080/index.xhtml.
 TIP: Only `quarkus-primefaces` provides a Codestart. Adding `quarkus-primefaces-extensions` to the
 same command will not generate a second, conflicting set of descriptors.
 
+== Software Bill of Materials (SBOM)
+
+PrimeFaces bundles JavaScript and CSS libraries such as jQuery, Chart.js and FullCalendar into its jar. They are not
+Maven dependencies, so a Maven SBOM does not list them. Since PrimeFaces 17.0.0-M3 the jar ships a CycloneDX SBOM of
+these libraries, and this extension adds its components to the SBOM of your application.
+
+Add the https://quarkus.io/guides/cyclonedx[Quarkus CycloneDX extension] to generate the SBOM:
+
+[source,xml]
+----
+<dependency>
+    <groupId>io.quarkus</groupId>
+    <artifactId>quarkus-cyclonedx</artifactId>
+</dependency>
+----
+
+The bundled libraries then appear in `target/quarkus-run-cyclonedx.json` (and at `/.well-known/sbom` with
+`quarkus.cyclonedx.endpoint.enabled=true`) with their npm package URL, version and license, e.g.
+`pkg:npm/jquery@4.1.0`. Scanners such as Grype can then check them for known vulnerabilities.
+
 == Limitations
 
 When creating a GraalVM Native image you may need to change some of your code to be native friendly and some features may not be available to use in Native mode.
