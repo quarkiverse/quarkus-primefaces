@@ -15,12 +15,12 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/jeresig/jquery.hotkeys@0.2.0",
-      "name": "jquery.hotkeys",
-      "version": "0.2.0",
-      "purl": "pkg:github/jeresig/jquery.hotkeys@0.2.0",
-      "licenses": [{ "expression": "MIT OR GPL-2.0-only" }],
-      "pedigree": { "notes": "Copied into the PrimeFaces sources: packages/hotkey/hotkey/src/jquery.hotkey.js" }
+      "bom-ref": "pkg:github/kbwood/keypad@2.1.1",
+      "name": "jquery.keypad",
+      "version": "2.1.1",
+      "purl": "pkg:github/kbwood/keypad@2.1.1",
+      "licenses": [{ "expression": "MIT" }],
+      "pedigree": { "notes": "Copied into the PrimeFaces sources: packages/keyboard/keyboard/src/jquery.keypad.js" }
     },
     {
       "type": "library",
@@ -59,9 +59,9 @@
   "dependencies": [
     {
       "ref": "pkg:maven/org.primefaces/primefaces@17.0.0?type=jar",
-      "dependsOn": ["pkg:github/jeresig/jquery.hotkeys@0.2.0", "pkg:npm/%40fullcalendar/core@5.11.5", "pkg:npm/jquery@4.1.0", "pkg:npm/quill@2.0.3"]
+      "dependsOn": ["pkg:github/kbwood/keypad@2.1.1", "pkg:npm/%40fullcalendar/core@5.11.5", "pkg:npm/jquery@4.1.0", "pkg:npm/quill@2.0.3"]
     },
-    { "ref": "pkg:github/jeresig/jquery.hotkeys@0.2.0", "dependsOn": [] },
+    { "ref": "pkg:github/kbwood/keypad@2.1.1", "dependsOn": [] },
     { "ref": "pkg:npm/%40fullcalendar/core@5.11.5", "dependsOn": [] },
     { "ref": "pkg:npm/jquery@4.1.0", "dependsOn": [] },
     { "ref": "pkg:npm/parchment@3.0.0", "dependsOn": [] },

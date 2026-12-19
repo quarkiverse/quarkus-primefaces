@@ -53,18 +53,20 @@ class BundledResourcesSbomTest {
 
     @Test
     void vendoredComponent() {
-        ComponentDescriptor hotkeys = components.get("pkg:github/jeresig/jquery.hotkeys@0.2.0");
-        assertEquals("github", hotkeys.getType());
-        assertEquals(List.of("MIT OR GPL-2.0-only"), hotkeys.getLicenses().stream().map(LicenseInfo::name).toList());
+        ComponentDescriptor keypad = components.get("pkg:github/kbwood/keypad@2.1.1");
+        assertEquals("github", keypad.getType());
+        // the name of the bundling library, not the one of the purl (keypad)
+        assertEquals("jquery.keypad", keypad.getName());
+        assertEquals(List.of("MIT"), keypad.getLicenses().stream().map(LicenseInfo::name).toList());
         assertEquals("Bundled in org.primefaces:primefaces:17.0.0. "
-                + "Copied into the PrimeFaces sources: packages/hotkey/hotkey/src/jquery.hotkey.js", hotkeys.getPedigree());
+                + "Copied into the PrimeFaces sources: packages/keyboard/keyboard/src/jquery.keypad.js", keypad.getPedigree());
     }
 
     @Test
     void directDependenciesOfTheBundlingLibraryAreTopLevel() {
         assertTrue(components.get("pkg:npm/jquery@4.1.0").isTopLevel());
         assertTrue(components.get("pkg:npm/quill@2.0.3").isTopLevel());
-        assertTrue(components.get("pkg:github/jeresig/jquery.hotkeys@0.2.0").isTopLevel());
+        assertTrue(components.get("pkg:github/kbwood/keypad@2.1.1").isTopLevel());
         assertFalse(components.get("pkg:npm/parchment@3.0.0").isTopLevel());
     }
 

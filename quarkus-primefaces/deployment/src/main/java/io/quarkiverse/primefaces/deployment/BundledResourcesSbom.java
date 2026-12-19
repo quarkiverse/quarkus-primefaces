@@ -116,6 +116,8 @@ public final class BundledResourcesSbom {
                     : bundledNote;
             ComponentDescriptor.Builder descriptor = ComponentDescriptor.builder()
                     .setPurl(Purl.parse(component.getString("purl")))
+                    // the name may differ from the purl, e.g. jquery.keypad is pkg:github/kbwood/keypad
+                    .setName(component.getString("name"))
                     .setBomRef(bomRef)
                     .setScope(ComponentDescriptor.SCOPE_RUNTIME)
                     .setTopLevel(topLevelRefs.contains(bomRef))
