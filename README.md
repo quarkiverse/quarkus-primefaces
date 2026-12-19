@@ -48,7 +48,7 @@ Or manually add to pom.xml:
 
 ## Versioning
 
-The versioning of this extension will follow the pattern `[quarkus.version].[primefaces.version].[patch]`. 
+The versioning of this extension will follow the pattern `[faces.version].[primefaces.version].[patch]`. 
 The `patch` is not the PrimeFaces version patch it is the patch version of this extension as we may make Quarkus
 fixes in between PF releases.  However we strive to stay on top of PrimeFaces minor releases such as 13.0.2 and 
 publish a new version here right after a PrimeFaces release.
@@ -62,7 +62,6 @@ For example:
 | ![3.14.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=3.14&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-3.0+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/3.8.0) | Quarkus 3 (EE10 Faces 2.2), PrimeFaces 14 |
 | ![4.15.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=4.15&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-3.27+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/3.27.0) | Quarkus 3 (EE11 Faces 4.0), PrimeFaces 15 |
 | ![4.16.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=4.16&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-3.40+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/3.33.0) | Quarkus 3 (EE11 Faces 4.0), PrimeFaces 16 |
-| ![4.17.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=4.17&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-3.40+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/3.40.0) | Quarkus 3 (EE11 Faces 4.0), PrimeFaces 17 |
 | ![5.17.x](https://img.shields.io/maven-central/v/io.quarkiverse.primefaces/quarkus-primefaces?versionPrefix=5.17&color=cyan) | [![Quarkus](https://img.shields.io/badge/Quarkus-4.0+-purple.svg)](https://github.com/quarkusio/quarkus/releases/tag/4.0.2) | Quarkus 4 (EE12 Faces 5.0), PrimeFaces 17 |
 
 `main` targets Quarkus 4 and requires JDK 21. If you are still on Quarkus 3, stay on 4.17.x, which is maintained from the `4.17.x` branch.
