@@ -54,12 +54,23 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
     }
 
     /**
-     * Adds the JavaScript and CSS libraries bundled into the PrimeFaces jar (jQuery, Chart.js, FullCalendar etc.) to the
-     * SBOM of the application, see <a href="https://quarkus.io/guides/cyclonedx">CycloneDX SBOM</a>.
+     * Declares the SBOM of the JavaScript and CSS libraries bundled into the PrimeFaces jar (jQuery, Chart.js,
+     * FullCalendar etc.).
      */
     @BuildStep
-    void sbomBundledResources(CurateOutcomeBuildItem curateOutcome, BuildProducer<SbomContributionBuildItem> sbom) {
-        BundledResourcesSbom.read(curateOutcome.getApplicationModel(), "org.primefaces", "primefaces", FRONTEND_SBOM)
+    BundledResourcesSbomBuildItem sbomPrimeFaces() {
+        return new BundledResourcesSbomBuildItem("org.primefaces", "primefaces", FRONTEND_SBOM);
+    }
+
+    /**
+     * Adds the libraries bundled into the jars of PrimeFaces (and of extensions such as PrimeFaces Extensions) to the
+     * SBOM of the application, see <a href="https://quarkus.io/guides/cyclonedx">CycloneDX SBOM</a>. One contribution
+     * for all jars, so that a library bundled into several jars is listed once.
+     */
+    @BuildStep
+    void sbomBundledResources(CurateOutcomeBuildItem curateOutcome, List<BundledResourcesSbomBuildItem> bundled,
+            BuildProducer<SbomContributionBuildItem> sbom) {
+        BundledResourcesSbom.read(curateOutcome.getApplicationModel(), bundled)
                 .map(SbomContributionBuildItem::new)
                 .ifPresent(sbom::produce);
     }
