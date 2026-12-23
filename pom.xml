@@ -31,7 +31,7 @@
         <quarkus-itext.version>3.3.3</quarkus-itext.version>
         <primefaces.version>17.0.0-M2</primefaces.version>
         <primefaces-extensions.version>17.0.0-M2</primefaces-extensions.version>
-        <myfaces.version>5.0.0-SNAPSHOT</myfaces.version>
+        <myfaces.version>5.0.0-M2-SNAPSHOT</myfaces.version>
         <lombok.version>1.18.48</lombok.version>
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
     </properties>
