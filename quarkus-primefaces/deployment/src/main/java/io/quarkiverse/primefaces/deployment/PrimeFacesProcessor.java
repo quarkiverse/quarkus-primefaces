@@ -212,6 +212,10 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
             CombinedIndexBuildItem combinedIndex) {
         // All models
         final List<String> models = collectClassesInPackage(combinedIndex, "org.primefaces.model");
+        if (!QuarkusClassLoader.isClassPresentAtRuntime("jakarta.persistence.EntityManager")) {
+            // JPALazyDataModel cannot be linked by native-image when Jakarta Persistence is not on the classpath
+            models.removeIf(name -> name.startsWith("org.primefaces.model.JPALazyDataModel"));
+        }
         final List<String> classNames = new ArrayList<>(models);
 
         // Chart XDev models
