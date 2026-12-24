@@ -68,7 +68,7 @@ public class SbomTest {
                 }
             }
         }
-        // PrimeFaces Extensions ships the SBOM of its bundled resources since 17.0.0-M3
+        // PrimeFaces Extensions ships the SBOM of its bundled resources since 16.0.6
         assumeTrue(Thread.currentThread().getContextClassLoader().getResource(BUNDLED_SBOMS.get(1)) != null,
                 "PrimeFaces Extensions does not ship " + BUNDLED_SBOMS.get(1));
 

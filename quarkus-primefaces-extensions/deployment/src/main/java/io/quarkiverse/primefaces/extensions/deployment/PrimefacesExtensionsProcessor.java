@@ -59,7 +59,7 @@ class PrimefacesExtensionsProcessor {
 
     /**
      * Declares the SBOMs of the JavaScript and CSS libraries bundled into the PrimeFaces Extensions jars (since
-     * PrimeFaces Extensions 17.0.0-M3). They are added to the SBOM of the application together with the ones of
+     * PrimeFaces Extensions 16.0.6). They are added to the SBOM of the application together with the ones of
      * PrimeFaces, see {@code PrimeFacesProcessor#sbomBundledResources}.
      */
     @BuildStep

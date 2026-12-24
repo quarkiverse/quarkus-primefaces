@@ -51,7 +51,7 @@ public class SbomTest {
 
     @BeforeEach
     void loadSboms() throws IOException, InterruptedException {
-        // PrimeFaces ships the SBOM of its bundled resources since 17.0.0-M3
+        // PrimeFaces ships the SBOM of its bundled resources since 16.0.6
         try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream(PRIMEFACES_SBOM)) {
             assumeTrue(in != null, "PrimeFaces does not ship " + PRIMEFACES_SBOM);
             try (JsonReader reader = Json.createReader(in)) {

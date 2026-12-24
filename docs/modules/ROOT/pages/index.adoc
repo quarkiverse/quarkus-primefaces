@@ -78,9 +78,9 @@ same command will not generate a second, conflicting set of descriptors.
 == Software Bill of Materials (SBOM)
 
 PrimeFaces bundles JavaScript and CSS libraries such as jQuery, Chart.js and FullCalendar into its jar. They are not
-Maven dependencies, so a Maven SBOM does not list them. Since PrimeFaces 17.0.0-M3 the jar ships a CycloneDX SBOM of
+Maven dependencies, so a Maven SBOM does not list them. Since PrimeFaces 16.0.6 the jar ships a CycloneDX SBOM of
 these libraries, and this extension adds its components to the SBOM of your application. The same applies to
-PrimeFaces Extensions 17.0.0-M3 and later, including its Monaco editor jar. A library bundled into several of these
+PrimeFaces Extensions 16.0.6 and later, including its Monaco editor jar. A library bundled into several of these
 jars is listed once.
 
 Add the https://quarkus.io/guides/cyclonedx[Quarkus CycloneDX extension] to generate the SBOM:
@@ -95,7 +95,7 @@ Add the https://quarkus.io/guides/cyclonedx[Quarkus CycloneDX extension] to gene
 
 The bundled libraries then appear in `target/quarkus-run-cyclonedx.json` (and at `/.well-known/sbom` with
 `quarkus.cyclonedx.endpoint.enabled=true`) with their npm package URL, version and license, e.g.
-`pkg:npm/jquery@4.1.0`. Scanners such as Grype can then check them for known vulnerabilities.
+`pkg:npm/jquery@4.0.0`. Scanners such as Grype can then check them for known vulnerabilities.
 
 == Limitations
 

@@ -31,7 +31,7 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
     private static final String FEATURE = "primefaces";
 
     /**
-     * CycloneDX SBOM of the JavaScript and CSS libraries bundled into the PrimeFaces jar (since PrimeFaces 17.0.0-M3).
+     * CycloneDX SBOM of the JavaScript and CSS libraries bundled into the PrimeFaces jar (since PrimeFaces 16.0.6).
      */
     static final String FRONTEND_SBOM = "META-INF/sbom/primefaces-frontend.cdx.json";
 
