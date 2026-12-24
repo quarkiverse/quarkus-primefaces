@@ -6,6 +6,7 @@ import java.util.List;
 import org.jboss.jandex.ClassInfo;
 import org.jboss.jandex.DotName;
 
+import io.quarkiverse.primefaces.deployment.BundledResourcesSbomBuildItem;
 import io.quarkus.arc.deployment.KnownCompatibleBeanArchiveBuildItem;
 import io.quarkus.deployment.annotations.BuildProducer;
 import io.quarkus.deployment.annotations.BuildStep;
@@ -50,6 +51,19 @@ class PrimefacesExtensionsProcessor {
             BuildProducer<AdditionalApplicationArchiveMarkerBuildItem> additionalArchiveMarkers) {
         additionalArchiveMarkers
                 .produce(new AdditionalApplicationArchiveMarkerBuildItem("org/primefaces/extensions/component"));
+    }
+
+    /**
+     * Declares the SBOMs of the JavaScript and CSS libraries bundled into the PrimeFaces Extensions jars (since
+     * PrimeFaces Extensions 17.0.0-M3). They are added to the SBOM of the application together with the ones of
+     * PrimeFaces, see {@code PrimeFacesProcessor#sbomBundledResources}.
+     */
+    @BuildStep
+    void sbomBundledResources(BuildProducer<BundledResourcesSbomBuildItem> sbom) {
+        sbom.produce(new BundledResourcesSbomBuildItem("org.primefaces.extensions", "primefaces-extensions",
+                "META-INF/sbom/primefaces-extensions-frontend.cdx.json"));
+        sbom.produce(new BundledResourcesSbomBuildItem("org.primefaces.extensions", "resources-monacoeditor",
+                "META-INF/sbom/resources-monacoeditor-frontend.cdx.json"));
     }
 
     @BuildStep
