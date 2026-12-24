@@ -1,0 +1,45 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.primefaces.extensions/primefaces-extensions@17.0.0?type=jar",
+      "group": "org.primefaces.extensions",
+      "name": "primefaces-extensions",
+      "version": "17.0.0",
+      "purl": "pkg:maven/org.primefaces.extensions/primefaces-extensions@17.0.0?type=jar"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jkanban",
+      "name": "jkanban",
+      "purl": "pkg:npm/jkanban",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "pedigree": { "notes": "Copied into the PrimeFaces Extensions sources: kanban/jkanban.js. Version unknown" }
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jquery@4.1.0",
+      "name": "jquery",
+      "version": "4.1.0",
+      "purl": "pkg:npm/jquery@4.1.0",
+      "hashes": [
+        { "alg": "SHA-256", "content": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f" },
+        { "alg": "SHA-512", "content": "00010203040506070809" }
+      ],
+      "licenses": [{ "license": { "id": "MIT" } }]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:maven/org.primefaces.extensions/primefaces-extensions@17.0.0?type=jar",
+      "dependsOn": ["pkg:npm/jkanban"]
+    },
+    { "ref": "pkg:npm/jkanban", "dependsOn": ["pkg:npm/jquery@4.1.0"] },
+    { "ref": "pkg:npm/jquery@4.1.0", "dependsOn": [] }
+  ]
+}

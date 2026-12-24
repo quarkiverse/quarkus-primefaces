@@ -20,13 +20,20 @@ import io.quarkus.deployment.builditem.NativeImageFeatureBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.NativeImageResourceBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.NativeImageResourceBundleBuildItem;
 import io.quarkus.deployment.builditem.nativeimage.ReflectiveClassBuildItem;
+import io.quarkus.deployment.pkg.builditem.CurateOutcomeBuildItem;
 import io.quarkus.deployment.pkg.builditem.UberJarMergedResourceBuildItem;
+import io.quarkus.deployment.sbom.SbomContributionBuildItem;
 import io.quarkus.primefaces.runtime.PrimeFacesFeature;
 import io.quarkus.primefaces.runtime.PrimeFacesRecorder;
 
 class PrimeFacesProcessor extends AbstractJandexProcessor {
 
     private static final String FEATURE = "primefaces";
+
+    /**
+     * CycloneDX SBOM of the JavaScript and CSS libraries bundled into the PrimeFaces jar (since PrimeFaces 16.0.6).
+     */
+    static final String FRONTEND_SBOM = "META-INF/sbom/primefaces-frontend.cdx.json";
 
     @BuildStep
     FeatureBuildItem feature() {
@@ -45,6 +52,28 @@ class PrimeFacesProcessor extends AbstractJandexProcessor {
         index.produce(new IndexDependencyBuildItem("software.xdev", "chartjs-java-model"));
         index.produce(new IndexDependencyBuildItem("com.apptasticsoftware", "rssreader"));
 
+    }
+
+    /**
+     * Declares the SBOM of the JavaScript and CSS libraries bundled into the PrimeFaces jar (jQuery, Chart.js,
+     * FullCalendar etc.).
+     */
+    @BuildStep
+    BundledResourcesSbomBuildItem sbomPrimeFaces() {
+        return new BundledResourcesSbomBuildItem("org.primefaces", "primefaces", FRONTEND_SBOM);
+    }
+
+    /**
+     * Adds the libraries bundled into the jars of PrimeFaces (and of extensions such as PrimeFaces Extensions) to the
+     * SBOM of the application, see <a href="https://quarkus.io/guides/cyclonedx">CycloneDX SBOM</a>. One contribution
+     * for all jars, so that a library bundled into several jars is listed once.
+     */
+    @BuildStep
+    void sbomBundledResources(CurateOutcomeBuildItem curateOutcome, List<BundledResourcesSbomBuildItem> bundled,
+            BuildProducer<SbomContributionBuildItem> sbom) {
+        BundledResourcesSbom.read(curateOutcome.getApplicationModel(), bundled)
+                .map(SbomContributionBuildItem::new)
+                .ifPresent(sbom::produce);
     }
 
     @BuildStep
