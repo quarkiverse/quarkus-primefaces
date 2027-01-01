@@ -48,6 +48,13 @@
                 <groupId>org.apache.myfaces.core.extensions.quarkus</groupId>
                 <artifactId>myfaces-quarkus</artifactId>
                 <version>${myfaces.version}</version>
+                <exclusions>
+                    <!-- same classes as jakarta.el-api of Quarkus, can be removed when MyFaces excludes it (MYFACES-4687) -->
+                    <exclusion>
+                        <groupId>org.apache.tomcat</groupId>
+                        <artifactId>tomcat-el-api</artifactId>
+                    </exclusion>
+                </exclusions>
             </dependency>
             <dependency>
                 <groupId>org.apache.myfaces.core.extensions.quarkus</groupId>
